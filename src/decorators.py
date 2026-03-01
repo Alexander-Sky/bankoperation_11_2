@@ -8,7 +8,7 @@ def log(filename: Optional[str] = None) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             try:
-                # Настраиваем логирование только один раз
+                # Настраиваем логирование только если оно не настроено
                 if not logging.root.handlers:
                     if filename:
                         logging.basicConfig(
