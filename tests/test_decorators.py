@@ -1,6 +1,7 @@
 from src.decorators import log
 import pytest
 import os
+import logging  # Добавляем импорт logging
 
 
 # Создаем тестовые функции
