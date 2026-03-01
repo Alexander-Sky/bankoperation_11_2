@@ -8,36 +8,49 @@ def log(filename: Optional[str] = None) -> Callable:
     def decorator(func: Callable) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
+            logger = logging.getLogger(__name__)
+
             try:
                 if filename:
                     # Создаем директорию, если она не существует
                     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
-                    # Настраиваем логирование только если оно не настроено
-                    if not logging.root.handlers:
-                        logging.basicConfig(
-                            filename=filename,
-                            level=logging.INFO,
-                            format='%(asctime)s - %(message)s'
-                        )
-                else:
-                    if not logging.root.handlers:
-                        logging.basicConfig(
-                            level=logging.INFO,
-                            format='%(asctime)s - %(message)s'
-                        )
+                    # Настраиваем хендлер для файла
+                    file_handler = logging.FileHandler(filename)
+                    formatter = logging.Formatter('%(asctime)s - %(message)s')
+                    file_handler.setFormatter(formatter)
 
-                logging.info(f"Вызов функции {func.__name__}")
+                    # Добавляем хендлер к логгеру
+                    if not any(isinstance(h, logging.FileHandler) for h in logger.handlers):
+                        logger.addHandler(file_handler)
+                else:
+                    # Настраиваем консольный вывод
+                    if not logger.hasHandlers():
+                        console_handler = logging.StreamHandler()
+                        formatter = logging.Formatter('%(asctime)s - %(message)s')
+                        console_handler.setFormatter(formatter)
+                        logger.addHandler(console_handler)
+
+                logger.setLevel(logging.INFO)
+
+                logger.info(f"Вызов функции {func.__name__}")
                 result = func(*args, **kwargs)
-                logging.info(f"{func.__name__} ok")
+                logger.info(f"{func.__name__} ok")
                 return result
 
             except Exception as e:
-                logging.error(
+                logger.error(
                     f"{func.__name__} error: {str(e)}. "
                     f"Inputs: {args}, {kwargs}"
                 )
                 raise
+            finally:
+                # Удаляем хендлер после выполнения
+                if filename:
+                    for handler in logger.handlers[:]:
+                        if isinstance(handler, logging.FileHandler):
+                            handler.close()
+                            logger.removeHandler(handler)
 
         return wrapper
 

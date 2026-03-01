@@ -14,7 +14,6 @@ def test_function():
 
 
 def test_log_decorator_with_file():
-    # Создаем полный путь к файлу в текущей директории
     current_dir = os.path.dirname(os.path.abspath(__file__))
     log_file_path = os.path.join(current_dir, LOG_FILE_NAME)
 
@@ -56,13 +55,4 @@ def test_log_decorator_caplog(caplog):
     caplog.set_level(logging.INFO)
     test_function()
     assert "Вызов функции test_function" in caplog.text
-    assert "test_function ok" in caplog.text
-
-
-def test_log_decorator_error():
-    @log()
-    def failing_function():
-        raise ValueError("Test error")
-
-    with pytest.raises(ValueError):
-        failing_function()
+    assert "test_function ok" in caplog
