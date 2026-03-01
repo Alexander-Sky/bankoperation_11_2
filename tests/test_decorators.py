@@ -1,10 +1,7 @@
-import logging
-import os
-import tempfile
-
-import pytest
-
 from src.decorators import log
+import pytest
+import os
+import logging
 
 
 # Создаем тестовые функции
