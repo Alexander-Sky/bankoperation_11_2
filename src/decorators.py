@@ -13,20 +13,19 @@ def log(filename: Optional[str] = None) -> Callable:
                     # Создаем директорию, если она не существует
                     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
-                    # Проверяем существование директории
-                    if not os.path.exists(os.path.dirname(filename)):
-                        raise FileNotFoundError(f"Директория не существует: {os.path.dirname(filename)}")
-
-                    logging.basicConfig(
-                        filename=filename,
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
-                    )
+                    # Настраиваем логирование только если оно не настроено
+                    if not logging.root.handlers:
+                        logging.basicConfig(
+                            filename=filename,
+                            level=logging.INFO,
+                            format='%(asctime)s - %(message)s'
+                        )
                 else:
-                    logging.basicConfig(
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
-                    )
+                    if not logging.root.handlers:
+                        logging.basicConfig(
+                            level=logging.INFO,
+                            format='%(asctime)s - %(message)s'
+                        )
 
                 logging.info(f"Вызов функции {func.__name__}")
                 result = func(*args, **kwargs)

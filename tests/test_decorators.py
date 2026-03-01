@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 import logging
 import time
-import shutil  # Для удаления файла после теста
 
 LOG_FILE_NAME = "test.log"
 
@@ -24,6 +23,10 @@ def test_log_decorator_with_file():
         return "success"
 
     try:
+        # Очищаем файл перед тестом
+        if Path(log_file_path).exists():
+            Path(log_file_path).unlink()
+
         result = test_func()
         assert result == "success"
 
