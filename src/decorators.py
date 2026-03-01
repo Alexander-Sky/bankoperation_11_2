@@ -8,17 +8,19 @@ def log(filename: Optional[str] = None) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             try:
-                if filename:
-                    logging.basicConfig(
-                        filename=filename,
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
-                    )
-                else:
-                    logging.basicConfig(
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
-                    )
+                # Настраиваем логирование только один раз
+                if not logging.root.handlers:
+                    if filename:
+                        logging.basicConfig(
+                            filename=filename,
+                            level=logging.INFO,
+                            format='%(asctime)s - %(message)s'
+                        )
+                    else:
+                        logging.basicConfig(
+                            level=logging.INFO,
+                            format='%(asctime)s - %(message)s'
+                        )
 
                 logging.info(f"Вызов функции {func.__name__}")
                 result = func(*args, **kwargs)
