@@ -1,11 +1,10 @@
-import logging
-import os
-import tempfile
-from pathlib import Path
-
-import pytest
-
 from src.decorators import log
+import pytest
+import tempfile
+import os
+from pathlib import Path
+import logging
+import time  # Добавим задержку для уверенности
 
 
 @log()
@@ -24,10 +23,13 @@ def test_log_decorator_with_file():
     result = test_func()
     assert result == "success"
 
-    file_path = Path(temp_filename)
-    assert file_path.exists()
+    # Добавляем небольшую задержку
+    time.sleep(0.1)
 
-    with open(temp_filename, "r") as file:
+    file_path = Path(temp_filename)
+    assert file_path.exists(), f"Файл не найден по пути: {temp_filename}"
+
+    with open(temp_filename, 'r') as file:
         content = file.read()
         assert "Вызов функции test_func" in content
         assert "test_func ok" in content
