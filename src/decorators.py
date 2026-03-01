@@ -15,8 +15,8 @@ def log(filename: Optional[str] = None) -> Callable:
                     # Создаем директорию, если она не существует
                     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
-                    # Настраиваем хендлер для файла
-                    file_handler = logging.FileHandler(filename)
+                    # Настраиваем хендлер для файла с кодировкой UTF-8
+                    file_handler = logging.FileHandler(filename, encoding='utf-8')
                     formatter = logging.Formatter('%(asctime)s - %(message)s')
                     file_handler.setFormatter(formatter)
 
