@@ -1,9 +1,11 @@
-from src.decorators import log
-import pytest
-import tempfile
-import os
-from pathlib import Path
 import logging
+import os
+import tempfile
+from pathlib import Path
+
+import pytest
+
+from src.decorators import log
 
 
 @log()
@@ -25,7 +27,7 @@ def test_log_decorator_with_file():
     file_path = Path(temp_filename)
     assert file_path.exists()
 
-    with open(temp_filename, 'r') as file:
+    with open(temp_filename, "r") as file:
         content = file.read()
         assert "Вызов функции test_func" in content
         assert "test_func ok" in content

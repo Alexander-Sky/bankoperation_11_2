@@ -1,7 +1,7 @@
 import logging
 import os
 from functools import wraps
-from typing import Callable, Any, Optional
+from typing import Any, Callable, Optional
 
 
 def log(filename: Optional[str] = None) -> Callable:
@@ -14,12 +14,11 @@ def log(filename: Optional[str] = None) -> Callable:
                     logging.basicConfig(
                         filename=filename,
                         level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
+                        format="%(asctime)s - %(message)s",
                     )
                 else:
                     logging.basicConfig(
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
+                        level=logging.INFO, format="%(asctime)s - %(message)s"
                     )
 
                 logging.info(f"Вызов функции {func.__name__}")
@@ -29,8 +28,7 @@ def log(filename: Optional[str] = None) -> Callable:
 
             except Exception as e:
                 logging.error(
-                    f"{func.__name__} error: {str(e)}. "
-                    f"Inputs: {args}, {kwargs}"
+                    f"{func.__name__} error: {str(e)}. " f"Inputs: {args}, {kwargs}"
                 )
                 raise
 
