@@ -43,21 +43,16 @@ def test_log_decorator_with_file():
         pass
 
 
-def test_log_decorator_capsys(capsys):
-    # Очищаем существующую конфигурацию логирования
-    logging.getLogger().handlers = []
+def test_log_decorator_caplog(caplog):
+    # Устанавливаем уровень логирования
+    caplog.set_level(logging.INFO)
 
-    # Настраиваем логирование в консоль
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(message)s",
-        handlers=[logging.StreamHandler()],
-    )
-
+    # Вызываем тестируемую функцию
     test_function()
-    captured = capsys.readouterr()
-    assert "Вызов функции test_function" in captured.out
-    assert "test_function ok" in captured.out
+
+    # Проверяем содержимое логов
+    assert "Вызов функции test_function" in caplog.text
+    assert "test_function ok" in caplog.text
 
 
 def test_log_decorator_error():
