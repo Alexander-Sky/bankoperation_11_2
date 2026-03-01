@@ -1,4 +1,5 @@
 import logging
+import os
 from functools import wraps
 from typing import Callable, Any, Optional
 
@@ -8,19 +9,18 @@ def log(filename: Optional[str] = None) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             try:
-                # Настраиваем логирование только если оно не настроено
-                if not logging.root.handlers:
-                    if filename:
-                        logging.basicConfig(
-                            filename=filename,
-                            level=logging.INFO,
-                            format='%(asctime)s - %(message)s'
-                        )
-                    else:
-                        logging.basicConfig(
-                            level=logging.INFO,
-                            format='%(asctime)s - %(message)s'
-                        )
+                if filename:
+                    os.makedirs(os.path.dirname(filename), exist_ok=True)
+                    logging.basicConfig(
+                        filename=filename,
+                        level=logging.INFO,
+                        format='%(asctime)s - %(message)s'
+                    )
+                else:
+                    logging.basicConfig(
+                        level=logging.INFO,
+                        format='%(asctime)s - %(message)s'
+                    )
 
                 logging.info(f"Вызов функции {func.__name__}")
                 result = func(*args, **kwargs)

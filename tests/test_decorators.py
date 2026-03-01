@@ -1,30 +1,41 @@
 from src.decorators import log
 import pytest
+import tempfile
 import os
+from pathlib import Path
 import logging
 
 
-# Создаем тестовые функции
 @log()
 def test_function():
     return "success"
 
 
-@log(filename="test.log")
-def test_function_with_file():
-    return "success"
+def test_log_decorator_with_file():
+    temp_dir = tempfile.gettempdir()
+    temp_filename = os.path.join(temp_dir, "test.log")
+
+    @log(filename=temp_filename)
+    def test_func():
+        return "success"
+
+    result = test_func()
+    assert result == "success"
+
+    file_path = Path(temp_filename)
+    assert file_path.exists()
+
+    with open(temp_filename, 'r') as file:
+        content = file.read()
+        assert "Вызов функции test_func" in content
+        assert "test_func ok" in content
+
+    file_path.unlink()
 
 
 def test_log_decorator():
     result = test_function()
     assert result == "success"
-
-
-def test_log_decorator_with_file():
-    result = test_function_with_file()
-    assert result == "success"
-    assert os.path.exists("test.log")
-    os.remove("test.log")
 
 
 def test_log_decorator_caplog(caplog):
