@@ -1,3 +1,5 @@
+import pytest  # Добавляем импорт pytest
+from src.decorators import log
 import os
 from pathlib import Path
 import logging
@@ -51,4 +53,15 @@ def test_log_decorator():
 
 def test_log_decorator_caplog(caplog):
     caplog.set_level(logging.INFO)
-    test_function
+    test_function()
+    assert "Вызов функции test_function" in caplog.text
+    assert "test_function ok" in caplog.text
+
+
+def test_log_decorator_error():
+    @log()
+    def failing_function():
+        raise ValueError("Test error")
+
+    with pytest.raises(ValueError):
+        failing_function()
