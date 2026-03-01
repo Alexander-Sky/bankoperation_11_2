@@ -24,33 +24,15 @@ def test_log_decorator():
 
 
 def test_log_decorator_with_file():
-    # Создаем временный файл
-    with tempfile.NamedTemporaryFile(delete=False, mode="w") as temp:
-        temp_filename = temp.name
-
-    @log(filename=temp_filename)
-    def test_func():
-        return "success"
-
-    result = test_func()
+    result = test_function_with_file()
     assert result == "success"
-    assert os.path.exists(temp_filename)
-
-    # Удаляем файл после теста
-    try:
-        os.remove(temp_filename)
-    except OSError:
-        pass
+    assert os.path.exists("test.log")
+    os.remove("test.log")
 
 
 def test_log_decorator_caplog(caplog):
-    # Устанавливаем уровень логирования
     caplog.set_level(logging.INFO)
-
-    # Вызываем тестируемую функцию
     test_function()
-
-    # Проверяем содержимое логов
     assert "Вызов функции test_function" in caplog.text
     assert "test_function ok" in caplog.text
 
