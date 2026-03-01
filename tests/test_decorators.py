@@ -1,7 +1,8 @@
 from src.decorators import log
 import pytest
 import os
-import logging  # Добавляем импорт logging
+import logging
+import tempfile
 
 
 # Создаем тестовые функции
@@ -21,21 +22,34 @@ def test_log_decorator():
 
 
 def test_log_decorator_with_file():
-    result = test_function_with_file()
+    # Создаем временный файл
+    with tempfile.NamedTemporaryFile(delete=False, mode='w') as temp:
+        temp_filename = temp.name
+
+    @log(filename=temp_filename)
+    def test_func():
+        return "success"
+
+    result = test_func()
     assert result == "success"
-    # Проверяем существование файла
-    assert os.path.exists("test.log")
-    os.remove("test.log")  # Очищаем после теста
+    assert os.path.exists(temp_filename)
+
+    # Удаляем файл после теста
+    try:
+        os.remove(temp_filename)
+    except OSError:
+        pass
 
 
 def test_log_decorator_capsys(capsys):
+    # Очищаем существующую конфигурацию логирования
+    logging.getLogger().handlers = []
+
     # Настраиваем логирование в консоль
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(message)s',
-        handlers=[
-            logging.StreamHandler()
-        ]
+        handlers=[logging.StreamHandler()]
     )
 
     test_function()
