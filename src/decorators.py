@@ -1,6 +1,6 @@
 import logging
 from functools import wraps
-from typing import Callable, Any
+from typing import Any, Callable
 
 
 def log(filename: str = None) -> Callable:
@@ -19,16 +19,17 @@ def log(filename: str = None) -> Callable:
                     logging.basicConfig(
                         filename=filename,
                         level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
+                        format="%(asctime)s - %(message)s",
                     )
                 else:
                     logging.basicConfig(
-                        level=logging.INFO,
-                        format='%(asctime)s - %(message)s'
+                        level=logging.INFO, format="%(asctime)s - %(message)s"
                     )
 
                 # Логируем начало выполнения
-                logging.info(f"Вызов функции {func.__name__} с параметрами {args}, {kwargs}")
+                logging.info(
+                    f"Вызов функции {func.__name__} с параметрами {args}, {kwargs}"
+                )
 
                 # Выполняем функцию
                 result = func(*args, **kwargs)
