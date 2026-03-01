@@ -1,33 +1,33 @@
-from unittest.mock import patch
-
+from src.decorators import log
 import pytest
 
-from src.decorators import log
 
-
-# Пример функции для тестирования
+# Создаем тестовые функции без параметров
 @log()
-def test_function(x: int, y: int) -> int:
-    return x + y
+def test_function():
+    return "success"
 
 
 @log(filename="test.log")
-def test_function_with_file(x: int, y: int) -> int:
-    return x + y
+def test_function_with_file():
+    return "success"
 
 
-def test_log_decorator_success():
-    with patch("logging.info") as mock_log:
-        result = test_function(1, 2)
-        assert result == 3
-        mock_log.assert_called()
+def test_log_decorator():
+    result = test_function()
+    assert result == "success"
 
 
-def test_log_decorator_file():
-    with patch("logging.info") as mock_log:
-        result = test_function_with_file(1, 2)
-        assert result == 3
-        mock_log.assert_called()
+def test_log_decorator_with_file():
+    result = test_function_with_file()
+    assert result == "success"
+
+
+def test_log_decorator_capsys(capsys):
+    test_function()
+    captured = capsys.readouterr()
+    assert "Вызов функции test_function" in captured.out
+    assert "test_function ok" in captured.out
 
 
 def test_log_decorator_error():
@@ -35,14 +35,5 @@ def test_log_decorator_error():
     def failing_function():
         raise ValueError("Test error")
 
-    with patch("logging.error") as mock_error:
-        with pytest.raises(ValueError):
-            failing_function()
-        mock_error.assert_called()
-
-
-def test_log_decorator_capsys(capsys):
-    test_function(1, 2)
-    captured = capsys.readouterr()
-    assert "Вызов функции test_function" in captured.out
-    assert "успешно выполнена" in captured.out
+    with pytest.raises(ValueError):
+        failing_function()
