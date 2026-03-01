@@ -13,7 +13,7 @@ def log(filename: Optional[str] = None) -> Callable:
                     # Создаем директорию, если она не существует
                     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
-                    # Добавляем проверку существования директории
+                    # Проверяем существование директории
                     if not os.path.exists(os.path.dirname(filename)):
                         raise FileNotFoundError(f"Директория не существует: {os.path.dirname(filename)}")
 

@@ -1,10 +1,12 @@
 from src.decorators import log
 import pytest
-import tempfile
 import os
 from pathlib import Path
 import logging
-import time  # Добавим задержку для уверенности
+import time
+import shutil  # Для удаления файла после теста
+
+LOG_FILE_NAME = "test.log"
 
 
 @log()
@@ -13,28 +15,33 @@ def test_function():
 
 
 def test_log_decorator_with_file():
-    temp_dir = tempfile.gettempdir()
-    temp_filename = os.path.join(temp_dir, "test.log")
+    # Создаем полный путь к файлу в текущей директории
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    log_file_path = os.path.join(current_dir, LOG_FILE_NAME)
 
-    @log(filename=temp_filename)
+    @log(filename=log_file_path)
     def test_func():
         return "success"
 
-    result = test_func()
-    assert result == "success"
+    try:
+        result = test_func()
+        assert result == "success"
 
-    # Добавляем небольшую задержку
-    time.sleep(0.1)
+        # Добавляем небольшую задержку
+        time.sleep(0.1)
 
-    file_path = Path(temp_filename)
-    assert file_path.exists(), f"Файл не найден по пути: {temp_filename}"
+        file_path = Path(log_file_path)
+        assert file_path.exists(), f"Файл не найден по пути: {log_file_path}"
 
-    with open(temp_filename, 'r') as file:
-        content = file.read()
-        assert "Вызов функции test_func" in content
-        assert "test_func ok" in content
+        with open(log_file_path, 'r') as file:
+            content = file.read()
+            assert "Вызов функции test_func" in content
+            assert "test_func ok" in content
 
-    file_path.unlink()
+    finally:
+        # Удаляем файл после теста
+        if file_path.exists():
+            file_path.unlink()
 
 
 def test_log_decorator():
