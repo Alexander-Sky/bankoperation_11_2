@@ -1,8 +1,10 @@
-from src.decorators import log
-import pytest
-import os
 import logging
+import os
 import tempfile
+
+import pytest
+
+from src.decorators import log
 
 
 # Создаем тестовые функции
@@ -23,7 +25,7 @@ def test_log_decorator():
 
 def test_log_decorator_with_file():
     # Создаем временный файл
-    with tempfile.NamedTemporaryFile(delete=False, mode='w') as temp:
+    with tempfile.NamedTemporaryFile(delete=False, mode="w") as temp:
         temp_filename = temp.name
 
     @log(filename=temp_filename)
@@ -48,8 +50,8 @@ def test_log_decorator_capsys(capsys):
     # Настраиваем логирование в консоль
     logging.basicConfig(
         level=logging.INFO,
-        format='%(asctime)s - %(message)s',
-        handlers=[logging.StreamHandler()]
+        format="%(asctime)s - %(message)s",
+        handlers=[logging.StreamHandler()],
     )
 
     test_function()
