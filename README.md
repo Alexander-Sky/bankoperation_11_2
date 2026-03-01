@@ -15,7 +15,7 @@
 bash
 
 Клонирование репозитория
-git clone https://github.com/Alexander-Sky/bankoperation_11_1.git
+git clone https://github.com/Alexander-Sky/bankoperation_11_2.git
 
 ## Установка зависимостей через Poetry
 
@@ -91,7 +91,7 @@ cancelled_operations = filter_by_state(operations, 'CANCELED')
 
 ### Тестирование
 
-    Текущее покрытие: 98%
+    Текущее покрытие: 100%
 
     Цель: 100% покрытие тестами
 
