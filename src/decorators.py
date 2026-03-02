@@ -1,10 +1,28 @@
 import logging
 import os
 from functools import wraps
-from typing import Any, Callable, Optional
+from typing import Callable, Any, Optional
 
 
 def log(filename: Optional[str] = None) -> Callable:
+    """
+    Декоратор для логирования вызовов функций.
+
+    Параметры:
+    filename (Optional[str]): Путь к файлу для записи логов.
+        Если не указан, логи будут выводиться в консоль.
+
+    Декоратор добавляет логирование:
+    - Записывает вызов функции
+    - Записывает успешный результат выполнения
+    - Обрабатывает ошибки и записывает их в лог
+
+    Пример использования:
+    @log('app.log')
+    def my_function():
+        return "success"
+    """
+
     def decorator(func: Callable) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
@@ -16,20 +34,18 @@ def log(filename: Optional[str] = None) -> Callable:
                     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
                     # Настраиваем хендлер для файла с кодировкой UTF-8
-                    file_handler = logging.FileHandler(filename, encoding="utf-8")
-                    formatter = logging.Formatter("%(asctime)s - %(message)s")
+                    file_handler = logging.FileHandler(filename, encoding='utf-8')
+                    formatter = logging.Formatter('%(asctime)s - %(message)s')
                     file_handler.setFormatter(formatter)
 
                     # Добавляем хендлер к логгеру
-                    if not any(
-                        isinstance(h, logging.FileHandler) for h in logger.handlers
-                    ):
+                    if not any(isinstance(h, logging.FileHandler) for h in logger.handlers):
                         logger.addHandler(file_handler)
                 else:
                     # Настраиваем консольный вывод
                     if not logger.hasHandlers():
                         console_handler = logging.StreamHandler()
-                        formatter = logging.Formatter("%(asctime)s - %(message)s")
+                        formatter = logging.Formatter('%(asctime)s - %(message)s')
                         console_handler.setFormatter(formatter)
                         logger.addHandler(console_handler)
 
@@ -42,7 +58,8 @@ def log(filename: Optional[str] = None) -> Callable:
 
             except Exception as e:
                 logger.error(
-                    f"{func.__name__} error: {str(e)}. " f"Inputs: {args}, {kwargs}"
+                    f"{func.__name__} error: {str(e)}. "
+                    f"Inputs: {args}, {kwargs}"
                 )
                 raise
             finally:
