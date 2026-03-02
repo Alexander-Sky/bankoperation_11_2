@@ -77,6 +77,24 @@ filtered_operations = filter_by_state(operations)
 Фильтрация по CANCELED
 cancelled_operations = filter_by_state(operations, 'CANCELED')
 
+## Декоратор логирования
+
+### Описание
+Декоратор `log` предназначен для логирования выполнения функций.
+
+### Параметры
+* `filename` (опционально) - имя файла для записи логов
+
+### Примеры использования
+
+```python
+@log()
+def my_function(x, y):
+    return x + y
+
+@log(filename="mylog.txt")
+def another_function():
+    # код функции
 ### Основные модули
 
     masks.py - функции маскирования номеров карт и счетов
